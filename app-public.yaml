@@ -1,0 +1,15 @@
+# Public entry point for the app on AKS. MY_IP is replaced when it's applied.
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-public
+  namespace: demo
+spec:
+  type: LoadBalancer
+  loadBalancerSourceRanges:
+    - MY_IP/32
+  selector:
+    app: app
+  ports:
+    - port: 80
+      targetPort: 3000
