@@ -1,0 +1,17 @@
+# Traefik on kind: listen on node port 30080, which kind-config.yaml publishes to this PC.
+service:
+  spec:
+    type: NodePort
+ports:
+  web:
+    nodePort: 30080
+providers:
+  kubernetesIngress:
+    enabled: true
+  kubernetesGateway:
+    enabled: true
+gateway:
+  listeners:
+    web:
+      namespacePolicy:
+        from: All
