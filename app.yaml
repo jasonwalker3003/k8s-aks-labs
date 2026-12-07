@@ -57,10 +57,8 @@ metadata:
   name: app-service
   namespace: demo
 spec:
-  type: NodePort
   selector:
     app: app
   ports:
     - port: 3000
       targetPort: 3000
-      nodePort: 30080
