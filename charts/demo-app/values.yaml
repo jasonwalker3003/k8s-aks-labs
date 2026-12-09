@@ -1,0 +1,20 @@
+# Settings you can change per install with --set or -f.
+app:
+  image: docker-node-mongo
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+  replicas: 2
+
+mongo:
+  image: mongo:8.0
+  storage: 1Gi
+  # Empty uses the cluster's default StorageClass.
+  storageClass: ""
+
+# An existing Secret with keys username and password. Created outside the chart, never in Git.
+secretName: mongo-secret
+
+ingress:
+  enabled: true
+  className: traefik
+  host: shop.localtest.me
