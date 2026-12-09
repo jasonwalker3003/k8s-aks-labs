@@ -59,3 +59,21 @@ Mongo Express isn't deployed on AKS: an admin tool doesn't belong on a cluster f
 - Kubernetes is declarative: I describe what I want in YAML, and its controllers keep the cluster matching it, replacing pods that fail or are deleted.
 - Services find pods by label and give them one stable name, so pods can come and go behind them; the database only gets an internal ClusterIP Service.
 - The same manifests run on kind and AKS. On AKS, the nodes pull from my private registry with a managed identity, and the load balancer is locked to my IP with an NSG rule that AKS manages.
+
+## Week 10: ingress, storage, Helm and AKS
+
+| File | What it does |
+|---|---|
+| `traefik-values.yaml` | Helm values for Traefik on kind: a NodePort on 30080 (published to the PC by `kind-config.yaml`), with both the Ingress and Gateway API providers turned on, and routes from any namespace allowed to attach. |
+| `ingress.yaml` | An Ingress that routes by hostname through Traefik: `app.localtest.me` to the app, and `express.localtest.me` to mongo-express. Unknown hosts get a 404 from Traefik itself. |
+| `gateway-route.yaml` | The same routing with Gateway API: an HTTPRoute for `gw.localtest.me` that attaches to Traefik's Gateway via `parentRefs`. |
+| `mongo.yaml` (updated) | MongoDB now stores its data on a PersistentVolumeClaim, with a `Recreate` strategy, so the data survives the pod being deleted. |
+| `mosquitto.yaml` | A Mosquitto message broker whose config file comes from a ConfigMap, and a secret file from a Secret, mounted as files rather than built into the image. |
+| `charts/demo-app/` | My own Helm chart for the app, with MongoDB as a StatefulSet. It was installed, upgraded and rolled back on kind, then installed on AKS, pulling from ACR. |
+| `traefik-values-aks.yaml` | Traefik on AKS: an Azure load balancer locked to my IP with `loadBalancerSourceRanges`, set at install time and never stored in Git. |
+
+The AKS cluster (`rg-aks-w10`) was deleted at the end of the week. The `mosquitto-secret` and `mongo-secret` Secrets are created with `kubectl` and are never committed.
+
+- An ingress controller is a reverse proxy running in the cluster: one entry point, and one load balancer in the cloud, routes to many apps by hostname. Gateway API splits that into a Gateway owned by the platform team and HTTPRoutes owned by app teams.
+- A PersistentVolumeClaim asks for storage, and the StorageClass provisions it: a folder on kind, an Azure managed disk on AKS. `helm uninstall` leaves claims behind on purpose, so the data has to be deleted deliberately.
+- AKS pulls from ACR with the kubelet identity, not the cluster identity. `--attach-acr` just grants it AcrPull on the registry, with no password or pull secret stored in the cluster.
