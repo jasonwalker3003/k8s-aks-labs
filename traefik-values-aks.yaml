@@ -1,0 +1,6 @@
+# Traefik on AKS: an Azure load balancer that only lets in the IP given at install time.
+providers:
+  kubernetesIngress:
+    enabled: true
+  kubernetesGateway:
+    enabled: false
