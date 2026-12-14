@@ -1,0 +1,10 @@
+# A two-instance PostgreSQL cluster. The CloudNativePG operator turns this into pods, services and secrets.
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: pg-demo
+  namespace: databases
+spec:
+  instances: 2
+  storage:
+    size: 1Gi
