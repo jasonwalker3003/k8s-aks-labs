@@ -12,6 +12,13 @@ spec:
       labels:
         app: {{ .Values.appName }}
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: {{ .Values.appName }}
           image: "{{ .Values.appImage }}:{{ .Values.appVersion }}"
@@ -25,3 +32,14 @@ spec:
           {{- end }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          {{- with .Values.probe }}
+          readinessProbe:
+            {{- toYaml . | nindent 12 }}
+          livenessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}

@@ -34,3 +34,7 @@ ingress:
   enabled: true
   host: boutique.localtest.me
 appReplicas: 2
+probe:
+  httpGet:
+    path: "/_healthz"
+    port: 8080

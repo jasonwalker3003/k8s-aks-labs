@@ -14,3 +14,6 @@ containerEnvVars:
     value: "3550"
   - name: DISABLE_PROFILER
     value: "1"
+probe:
+  grpc:
+    port: 3550
