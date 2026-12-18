@@ -12,6 +12,13 @@ spec:
       labels:
         app: {{ .Values.appName }}
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: redis
           image: "{{ .Values.appImage }}:{{ .Values.appVersion }}"
@@ -23,6 +30,17 @@ spec:
               memory: 200Mi
             limits:
               memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          readinessProbe:
+            tcpSocket:
+              port: 6379
+          livenessProbe:
+            tcpSocket:
+              port: 6379
           volumeMounts:
             - name: data
               mountPath: /data

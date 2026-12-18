@@ -12,3 +12,6 @@ resources:
 containerEnvVars:
   - name: REDIS_ADDR
     value: "redis-cart:6379"
+probe:
+  grpc:
+    port: 7070

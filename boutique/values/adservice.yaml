@@ -12,3 +12,6 @@ resources:
 containerEnvVars:
   - name: PORT
     value: "9555"
+probe:
+  grpc:
+    port: 9555
