@@ -1,0 +1,26 @@
+appName: checkoutservice
+appImage: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice
+appVersion: v0.10.7
+containerPort: 5050
+servicePort: 5050
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    memory: 128Mi
+containerEnvVars:
+  - name: PORT
+    value: "5050"
+  - name: PRODUCT_CATALOG_SERVICE_ADDR
+    value: "productcatalogservice:3550"
+  - name: SHIPPING_SERVICE_ADDR
+    value: "shippingservice:50051"
+  - name: PAYMENT_SERVICE_ADDR
+    value: "paymentservice:50051"
+  - name: EMAIL_SERVICE_ADDR
+    value: "emailservice:5000"
+  - name: CURRENCY_SERVICE_ADDR
+    value: "currencyservice:7000"
+  - name: CART_SERVICE_ADDR
+    value: "cartservice:7070"

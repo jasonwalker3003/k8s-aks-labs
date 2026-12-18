@@ -1,0 +1,17 @@
+appName: loadgenerator
+appImage: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator
+appVersion: v0.10.7
+service: false
+resources:
+  requests:
+    cpu: 300m
+    memory: 256Mi
+  limits:
+    memory: 512Mi
+containerEnvVars:
+  - name: FRONTEND_ADDR
+    value: "frontend:80"
+  - name: USERS
+    value: "10"
+  - name: RATE
+    value: "1"

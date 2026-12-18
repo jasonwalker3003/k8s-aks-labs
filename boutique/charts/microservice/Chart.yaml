@@ -1,0 +1,5 @@
+apiVersion: v2
+name: microservice
+description: One chart for every Online Boutique service. Each service's settings are in its own values file.
+type: application
+version: 0.1.0

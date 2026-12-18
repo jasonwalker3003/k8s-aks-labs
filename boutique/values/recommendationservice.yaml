@@ -1,0 +1,18 @@
+appName: recommendationservice
+appImage: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice
+appVersion: v0.10.7
+containerPort: 8080
+servicePort: 8080
+resources:
+  requests:
+    cpu: 100m
+    memory: 220Mi
+  limits:
+    memory: 450Mi
+containerEnvVars:
+  - name: PORT
+    value: "8080"
+  - name: PRODUCT_CATALOG_SERVICE_ADDR
+    value: "productcatalogservice:3550"
+  - name: DISABLE_PROFILER
+    value: "1"

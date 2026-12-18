@@ -1,0 +1,3 @@
+appName: redis-cart
+appImage: redis
+appVersion: 8.2-alpine

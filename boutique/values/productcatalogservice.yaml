@@ -1,0 +1,16 @@
+appName: productcatalogservice
+appImage: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice
+appVersion: v0.10.7
+containerPort: 3550
+servicePort: 3550
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    memory: 128Mi
+containerEnvVars:
+  - name: PORT
+    value: "3550"
+  - name: DISABLE_PROFILER
+    value: "1"
