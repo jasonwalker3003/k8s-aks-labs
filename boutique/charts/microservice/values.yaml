@@ -1,0 +1,21 @@
+# Defaults. Each file in values/ overrides these for one service.
+appName: ""
+appImage: ""
+appVersion: ""
+appReplicas: 1
+containerPort: 8080
+servicePort: 8080
+service: true
+serviceType: ClusterIP
+containerEnvVars: []
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    memory: 128Mi
+probe: {}
+ingress:
+  enabled: false
+  className: traefik
+  host: ""

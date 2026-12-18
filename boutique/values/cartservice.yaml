@@ -1,0 +1,14 @@
+appName: cartservice
+appImage: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice
+appVersion: v0.10.7
+containerPort: 7070
+servicePort: 7070
+resources:
+  requests:
+    cpu: 200m
+    memory: 64Mi
+  limits:
+    memory: 128Mi
+containerEnvVars:
+  - name: REDIS_ADDR
+    value: "redis-cart:6379"

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: redis
+description: Redis for the cart service, with an emptyDir volume for its data.
+type: application
+version: 0.1.0
