@@ -1,0 +1,64 @@
+# Every Online Boutique release, installed into the boutique namespace.
+helmDefaults:
+  wait: true
+  timeout: 600
+
+releases:
+  - name: redis-cart
+    namespace: boutique
+    chart: ./charts/redis
+  - name: emailservice
+    namespace: boutique
+    chart: ./charts/microservice
+    values:
+      - values/emailservice.yaml
+  - name: cartservice
+    namespace: boutique
+    chart: ./charts/microservice
+    values:
+      - values/cartservice.yaml
+  - name: currencyservice
+    namespace: boutique
+    chart: ./charts/microservice
+    values:
+      - values/currencyservice.yaml
+  - name: paymentservice
+    namespace: boutique
+    chart: ./charts/microservice
+    values:
+      - values/paymentservice.yaml
+  - name: recommendationservice
+    namespace: boutique
+    chart: ./charts/microservice
+    values:
+      - values/recommendationservice.yaml
+  - name: productcatalogservice
+    namespace: boutique
+    chart: ./charts/microservice
+    values:
+      - values/productcatalogservice.yaml
+  - name: shippingservice
+    namespace: boutique
+    chart: ./charts/microservice
+    values:
+      - values/shippingservice.yaml
+  - name: adservice
+    namespace: boutique
+    chart: ./charts/microservice
+    values:
+      - values/adservice.yaml
+  - name: checkoutservice
+    namespace: boutique
+    chart: ./charts/microservice
+    values:
+      - values/checkoutservice.yaml
+  - name: frontend
+    namespace: boutique
+    chart: ./charts/microservice
+    values:
+      - values/frontend.yaml
+  - name: loadgenerator
+    namespace: boutique
+    chart: ./charts/microservice
+    values:
+      - values/loadgenerator.yaml

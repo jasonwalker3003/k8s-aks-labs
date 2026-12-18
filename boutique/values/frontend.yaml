@@ -33,3 +33,4 @@ containerEnvVars:
 ingress:
   enabled: true
   host: boutique.localtest.me
+appReplicas: 2
