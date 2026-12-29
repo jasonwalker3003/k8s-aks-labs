@@ -2,6 +2,8 @@
 
 Kubernetes manifests for a small Node.js app (from my docker-node-mongo repo) that stores visits in MongoDB. The same manifests run on a local kind cluster and on Azure Kubernetes Service (AKS). Lab work from week 9 of my Azure and DevOps training.
 
+The cluster itself is built with Terraform and deployed to from GitHub Actions in [aks-terraform-cicd](https://github.com/jasonwalker3003/aks-terraform-cicd).
+
 ## What's in it
 
 | File | What it does |
